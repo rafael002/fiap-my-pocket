@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front My Pocket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="dist/css/main.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler custom-hamburger" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-brand-wrapper">
+                <a class="navbar-brand" href="#">Meu Bolso</a>
+                <span class="navbar-slogan">Vai ter um logo bem maneiro aqui.</span>
+            </div>
+        </div>
+    </nav>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel" data-bs-theme="dark">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">
+                        <i class="bi bi-arrow-down-circle me-2"></i>Recebidos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-cash-coin me-2"></i>Investir
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-calendar-check me-2"></i>Planejar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-cart me-2"></i>Gastos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-mortarboard me-2"></i>Escola MB
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="mobile-frame">
+        <div class="container">
+            <div class="frame-dashboard">
+                <!-- Título Dashboard -->
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title">Dashboard</h2>
+                </div>
+                <div class="dashboard-chart">
+                    <div class="chart-container">
+                        <canvas id="dashboardChart"></canvas>
+                        <div class="chart-center-white">
+                            <div class="chart-center-content">
+                                <span class="chart-label">Total de gastos</br>no mês:</span>
+                                <span class="chart-value" id="totalGastos">3.201,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #0d6efd;"></span>
+                        <span class="legend-label">Recebidos</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #198754;"></span>
+                        <span class="legend-label">Investir</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #ffc107;"></span>
+                        <span class="legend-label">Planejar</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #dc3545;"></span>
+                        <span class="legend-label">Gastos</span>
+                    </div>
+                </div>
+                <div class="dashboard-month-selector">
+                    <button class="btn btn-outline-secondary month-nav-btn" id="prevMonth">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <span class="month-title" id="currentMonth">Dez/25</span>
+                    <button class="btn btn-outline-secondary month-nav-btn" id="nextMonth">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="escola-mb-cutout"></div>
+    <nav class="bottom-navbar">
+        <a class="bottom-nav-item active" href="#">
+            <i class="bi bi-arrow-down-circle"></i>
+            <span>Recebidos</span>
+        </a>
+        <a class="bottom-nav-item" href="#">
+            <i class="bi bi-cash-coin"></i>
+            <span>Investir</span>
+        </a>
+        <div class="bottom-nav-center">
+            <button class="btn btn-primary escola-mb-btn">Escola<br>MB</button>
+        </div>
+        <a class="bottom-nav-item" href="#">
+            <i class="bi bi-calendar-check"></i>
+            <span>Planejar</span>
+        </a>
+        <a class="bottom-nav-item" href="#">
+            <i class="bi bi-cart"></i>
+            <span>Gastos</span>
+        </a>
+    </nav>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+</html>
+

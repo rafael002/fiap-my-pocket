@@ -1,0 +1,23 @@
+{
+  "name": "front-my-pocket",
+  "version": "1.0.0",
+  "description": "Web pages boilerplate with Bootstrap, Less, and JavaScript",
+  "scripts": {
+    "build:css": "lessc src/styles/main.less dist/css/main.css",
+    "watch:css": "lessc --watch src/styles/main.less dist/css/main.css",
+    "build": "npm run build:css",
+    "serve": "npx http-server . -p 8080"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.2"
+  },
+  "devDependencies": {
+    "less": "^4.2.0"
+  }
+}
+
+
+

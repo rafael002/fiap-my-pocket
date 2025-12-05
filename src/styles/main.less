@@ -1,0 +1,495 @@
+// @import "~bootstrap/less/variables.less";
+
+// Variables
+@primary-color: #007bff;
+@secondary-color: #6c757d;
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #C6CBCA;
+    
+    @media (max-width: 991.98px) {
+        padding-bottom: 70px;
+    }
+    
+    @media (min-width: 992px) {
+        padding-bottom: 0;
+    }
+}
+
+h1 {
+    color: @primary-color;
+}
+
+#btn-click {
+    transition: all 0.3s ease;
+    
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+// Navbar styles
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    
+    .container-fluid {
+        @media (max-width: 991.98px) {
+            align-items: flex-start !important;
+            padding-top: 15px;
+            display: flex !important;
+            flex-direction: row !important;
+        }
+        
+        @media (min-width: 992px) {
+            justify-content: flex-start;
+            gap: 15px;
+        }
+    }
+    
+    .navbar-toggler {
+        @media (max-width: 991.98px) {
+            display: none !important;
+        }
+        
+        @media (min-width: 992px) {
+            display: block !important;
+        }
+        
+        &.custom-hamburger {
+            width: 45px;
+            height: 45px;
+            padding: 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+            
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+                border-color: rgba(255, 255, 255, 0.5);
+                transform: scale(1.05);
+            }
+            
+            &:focus {
+                box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25);
+            }
+            
+            .navbar-toggler-icon {
+                width: 24px;
+                height: 24px;
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            }
+        }
+    }
+    
+    .navbar-brand-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        
+        @media (max-width: 991.98px) {
+            align-self: flex-start !important;
+            margin-top: 0 !important;
+        }
+        
+        @media (min-width: 992px) {
+            margin-left: 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 600;
+            margin-bottom: 0;
+            padding: 0;
+            line-height: 1.2;
+        }
+        
+        .navbar-slogan {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+    }
+    
+    @media (max-width: 991.98px) {
+        height: 35vh;
+        min-height: 35vh;
+        align-items: flex-start !important;
+    }
+}
+
+// Offcanvas side menu
+#offcanvasNavbar {
+    width: 50% !important;
+    max-width: 50%;
+    background-color: #212529 !important;
+    
+    @media (max-width: 991.98px) {
+        display: none !important;
+    }
+    
+    @media (min-width: 992px) {
+        width: 50% !important;
+        max-width: 50%;
+    }
+    
+    .offcanvas-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        
+        .offcanvas-title {
+            color: #fff;
+        }
+    }
+    
+    .offcanvas-body {
+        .navbar-nav {
+            .nav-item {
+                .nav-link {
+                    color: rgba(255, 255, 255, 0.75);
+                    transition: all 0.2s ease;
+                    
+                    &:hover,
+                    &.active {
+                        color: #fff;
+                        background-color: rgba(255, 255, 255, 0.1);
+                    }
+                    
+                    i.bi {
+                        margin-right: 0.5rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.nav-link {
+    transition: all 0.2s ease;
+    
+    &:hover {
+        background-color: rgba(0,0,0,.05);
+        border-radius: 4px;
+    }
+}
+
+// Mobile Frame
+.mobile-frame {
+    .container {
+        .frame-dashboard {
+            @media (max-width: 991.98px) {
+                position: absolute;
+                top: 15%;
+                left: 10px;
+                right: 10px;
+                width: calc(100% - 20px);
+                height: 72vh;
+                background-color: #fff;
+                border-radius: 10px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            
+            @media (min-width: 992px) {
+                position: relative;
+                width: 100%;
+                max-width: 1200px;
+                margin: 30px auto;
+                height: auto;
+                min-height: 600px;
+                background-color: #fff;
+                border-radius: 10px;
+                padding: 30px;
+                display: flex;
+                flex-direction: column;
+                box-shadow: 0 2px 10px rgba(0,0,0,.1);
+            }
+            
+            // Dashboard Header
+            .dashboard-header {
+                margin-bottom: 15px;
+                
+                .dashboard-title {
+                    font-size: 1.5rem;
+                    font-weight: 600;
+                    color: #212529;
+                    margin: 0;
+                    text-align: center;
+                }
+            }
+            
+            // Dashboard Chart
+            .dashboard-chart {
+                flex: 1;
+                margin-bottom: 15px;
+                min-height: 200px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                
+                .chart-container {
+                    position: relative;
+                    width: 250px;
+                    height: 250px;
+                    
+                    #dashboardChart {
+                        width: 100%;
+                        height: 100%;
+                    }
+                    
+                    .chart-center-white {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        width: 158px;
+                        height: 158px;
+                        background-color: #fff;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 10;
+                        
+                        .chart-center-content {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            text-align: center;
+                            
+                            .chart-label {
+                                font-size: 14px;
+                                color: #6c757d;
+                                margin-bottom: 8px;
+                            }
+                            
+                            .chart-value {
+                                font-size: 22px;
+                                font-weight: bold;
+                                color: #212529;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Dashboard Legend
+            .dashboard-legend {
+                display: flex;
+                justify-content: space-around;
+                margin-bottom: 15px;
+                flex-wrap: wrap;
+                gap: 10px;
+                
+                .legend-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    
+                    .legend-color {
+                        width: 16px;
+                        height: 16px;
+                        border-radius: 3px;
+                        display: inline-block;
+                    }
+                    
+                    .legend-label {
+                        font-size: 0.875rem;
+                        color: #6c757d;
+                    }
+                }
+            }
+            
+            // Month Selector
+            .dashboard-month-selector {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: auto;
+                gap: 15px;
+                
+                .month-nav-btn {
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 0;
+                    flex-shrink: 0;
+                }
+                
+                .month-title {
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    color: #212529;
+                    margin: 0;
+                    flex: 1;
+                    text-align: center;
+                }
+            }
+        }
+    }
+}
+
+// Escola MB Protuberancia
+.escola-mb-cutout {
+    @media (max-width: 991.98px) {
+        display: block !important;
+    }
+    
+    @media (min-width: 992px) {
+        display: none !important;
+    }
+    
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #212529;
+    z-index: 999;
+    pointer-events: none;
+}
+
+// Bottom Navigation Bar (Mobile)
+.bottom-navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #212529;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 0 20px;
+    padding-bottom: 0;
+    min-height: 45px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,.1);
+    z-index: 1000;
+    border-top: 1px solid rgba(255,255,255,.1);
+    
+    @media (max-width: 991.98px) {
+        display: flex !important;
+    }
+    
+    @media (min-width: 992px) {
+        display: none !important;
+    }
+    
+    .bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,255,255,.6);
+        text-decoration: none;
+        padding: 8px 12px;
+        transition: all 0.3s ease;
+        flex: 1;
+        min-width: 0;
+        max-width: 80px;
+        
+        &:nth-child(1) {
+            margin-right: 40px;
+        }
+        
+        &:nth-child(2) {
+            margin-right: 60px;
+        }
+        
+        &:nth-child(4) {
+            margin-left: 60px;
+        }
+        
+        &:nth-child(5) {
+            margin-left: 40px;
+        }
+        
+        i {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        span {
+            font-size: 0.75rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        
+        &:hover {
+            color: #fff;
+            transform: translateY(-3px);
+            
+            i {
+                transform: scale(1.15);
+                color: #0d6efd;
+            }
+            
+            span {
+                color: #fff;
+            }
+        }
+        
+        &.active {
+            color: #0d6efd;
+            
+            i {
+                color: #0d6efd;
+            }
+            
+            span {
+                color: #0d6efd;
+            }
+        }
+    }
+    
+    .bottom-nav-center {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+        z-index: 1001;
+        
+        @media (max-width: 991.98px) {
+            display: block;
+        }
+        
+        @media (min-width: 992px) {
+            display: none !important;
+        }
+        
+        .escola-mb-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 1px solid #fff;
+            color: #fff;
+            white-space: normal;
+            text-align: center;
+            line-height: 1.2;
+            
+            br {
+                display: block;
+            }
+        }
+    }
+}
+
